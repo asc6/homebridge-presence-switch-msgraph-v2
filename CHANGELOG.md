@@ -1,5 +1,10 @@
 # Changelog
 
+## [12/XX/2026] 1.11.0
+
+- Dependency updates
+- More changes on auth hanlding
+
 ## [12/24/2026] 1.10.1
 
 - Dependency updates
