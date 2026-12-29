@@ -48,15 +48,13 @@ function createAuthFailure(error: unknown, response: unknown): AuthFailure {
   return failure;
 }
 
-function isInvalidGrant(error: unknown): boolean {
-  if (!error || typeof error !== "object") {
-    return typeof error === "string" && /\binvalid_grant\b/i.test(error);
-  }
-
-  const failure = error as AuthFailure;
+function requiresInteractiveAuthentication(error: AuthFailure): boolean {
   return (
-    failure.code === "invalid_grant" ||
-    /\binvalid_grant\b/i.test(failure.message)
+    error.code === "invalid_grant" ||
+    error.code === "interaction_required" ||
+    /\b(?:invalid_grant|interaction_required|AADSTS50076|AADSTS50078)\b/i.test(
+      error.message
+    )
   );
 }
 
@@ -176,7 +174,11 @@ export class Auth {
         log.info(`Error: ${failure.message}`);
       }
 
-      if (accessToken && accessToken.refreshToken && !isInvalidGrant(failure)) {
+      if (
+        accessToken &&
+        accessToken.refreshToken &&
+        !requiresInteractiveAuthentication(failure)
+      ) {
         log.error(
           `Failed to refresh an accessToken: ${failure.message}. The saved refresh token has been retained; no new sign-in was started.`
         );
