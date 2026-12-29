@@ -320,7 +320,7 @@ export class PresenceAccessory {
         });
     } else {
       if (this.config.monitorMode === "force") {
-        this.log.info(`Monitor is forced on; ignoring off request.`);
+        this.log.info(`Monitor is forced on; reenabling.`);
         this.accessoryService
           .getCharacteristic(PresenceAccessory.characteristic.On)
           .updateValue(true);
