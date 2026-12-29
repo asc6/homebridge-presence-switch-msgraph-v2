@@ -1,20 +1,12 @@
 # Presence switch connected to Microsoft Graph
 
-This Homebridge 2-compatible fork is maintained by [asc6](https://github.com/asc6). It supports Node.js 22.20+, 24.x, and 26.x. Original made by Elio Struyf, many thanks to them for the work!
+This Homebridge 2 compatible fork is maintained by [asc6](https://github.com/asc6). It supports Node.js 22.20+, 24.x, and 26.x. Original made by Elio Struyf, many thanks to them for the work!
 
 More information for now can be found here: [https://www.eliostruyf.com/diy-building-busy-light-show-microsoft-teams-presence/](https://www.eliostruyf.com/diy-building-busy-light-show-microsoft-teams-presence/).
 
 ## Installation
 
-If you previously installed the original package, uninstall it first to avoid loading both plugins. Run the following command in the homebridge UI terminal, then restart Homebridge.
-
-```
-npm install github:asc6/homebridge-presence-switch-msgraph-v2#master
-```
-
-
-
-> **Info**: Since verions `1.3.0` the plugin added state switches. These switches can be used for `HomeKit` automation. You can still use the API approach as well. This now supports the `Do Not Disturb` mode as well.
+If you previously installed the original package, take a backup and uninstall it first to avoid loading both plugins. It should work fine since they have unique names, but it's untested. You can now search for the plugin `homebridge-presence-switch-msgraph-v2` in the homebridge UI, then restart Homebridge. Naturally be sure to configure the plugin configuration after restarting.
 
 ## Custom activity
 
@@ -86,7 +78,6 @@ The `accessory` config could look like this:
       "blue": 0
     }
   },
-  "lightType": "",
   "debug": true
 }
 ```
@@ -97,7 +88,7 @@ The `accessory` config could look like this:
 - `restart`: turns monitoring on at startup, but allows manual on/off control afterward.
 - `manual`: preserves the existing behavior; monitoring runs only while manually enabled.
 
-The default is `restart`.
+The default is `force`.
 
 Since version `1.3.0` the plugin contains 5 state switches:
 
