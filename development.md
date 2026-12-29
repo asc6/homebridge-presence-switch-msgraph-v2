@@ -52,7 +52,7 @@ Sample `config.json` file to put in the `debug` folder:
       }
     },
     "debug": true,
-    "accessory": "presence-switch"
+    "accessory": "presence-switch-v2"
   }],
   "platforms": [
     {

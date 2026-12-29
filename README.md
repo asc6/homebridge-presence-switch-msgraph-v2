@@ -40,7 +40,7 @@ The `accessory` config could look like this:
 
 ```json
 {
-  "accessory": "presence-switch",
+  "accessory": "presence-switch-v2",
   "name": "Presence Indicator",
   "appId": "707e1e80-fd26-46dd-bdd1-6d8e1a585eea",
   "monitorMode": "restart",
@@ -102,7 +102,7 @@ These switches can be used in `HomeKit` automation. If you use these, you do not
 
 ```json
 {
-  "accessory": "presence-switch",
+  "accessory": "presence-switch-v2",
   "name": "Presence Indicator",
   "appId": "707e1e80-fd26-46dd-bdd1-6d8e1a585eea",
   "interval": 1,

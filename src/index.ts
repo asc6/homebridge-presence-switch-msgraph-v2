@@ -1,7 +1,7 @@
 import type { API } from 'homebridge' with { "resolution-mode": "import" };
 const packageJSON = require('../package.json');
 
-const HOMEBRIDGE_PLATFORM_NAME = "presence-switch";
+const HOMEBRIDGE_PLATFORM_NAME = "presence-switch-v2";
 
 export default function (homebridge: API) {
   const bufferModule = require("node:buffer");

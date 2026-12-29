@@ -4,6 +4,7 @@
 
 - Dependency updates
 - More changes on auth hanlding
+- Certification prep
 
 ## [12/24/2026] 1.10.1
 
